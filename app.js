@@ -1,5 +1,6 @@
-const dialogo = document.querySelector('#confirmacion');
+// Modal de confirmación para limpiar el formulario
 
+const dialogo = document.querySelector('#confirmacion');
 const formulario = document.querySelector('#producto');
 
 document.querySelector('#limpiar').onclick = () => {
@@ -11,6 +12,7 @@ dialogo.addEventListener('close', () => {
 });
 
 // app.js: ejecutar después de cargar el HTML.
+// Almacena los registros y valida el envío del formulario
 const registros = [];
 const form = document.querySelector('#producto');
 const estado = document.querySelector('#estado');
@@ -25,6 +27,7 @@ form.addEventListener('submit', (evento) => {
   estado.textContent = `Registro guardado: ${datos.nombre}`;
 });
 
+// Acciones de botones según data-accion
 document.querySelectorAll('[data-accion]').forEach(boton => {
   boton.addEventListener('click', () => {
     switch (boton.dataset.accion) {
